@@ -157,5 +157,5 @@ test('mergeCertificationsList permanently preserves built-in certificate images 
     mergedWithOldState[2].imageUrl,
     '/assets/aistudio/Sertifikat-Roihan_jaya_arianto__1__page-0001_562518ec.jpg'
   );
-  assert.equal(INITIAL_CV_DATA.aboutBio.toLowerCase().includes('terampil'), false);
+  assert.equal(INITIAL_CV_DATA.aboutBio.includes('PT Pasopati Putra Nusantara'), true);
 });
