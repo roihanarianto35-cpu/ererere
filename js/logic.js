@@ -316,10 +316,26 @@ export function wrapJustifiedParagraph(text, fontSize, maxWidthPts, isBold = fal
  * lengkap dengan rata kanan-kiri presisi (AFM Helvetica Tw).
  */
 export function buildResumePdfContent(cv, projects) {
-  const commands = [];
+  const pages = [[]];
+  let commands = pages[0];
   const LEFT_MARGIN = 48;
   const RIGHT_MARGIN = 547;
-  let y = 804;
+  const TOP_Y = 796;
+  const BOTTOM_MARGIN = 46;
+  const LINE_SPACING = 1.5;
+  let y = 800;
+
+  const startNewPage = () => {
+    commands = [];
+    pages.push(commands);
+    y = TOP_Y;
+  };
+
+  const ensureSpace = (neededHeight) => {
+    if (y - neededHeight < BOTTOM_MARGIN) {
+      startNewPage();
+    }
+  };
 
   const addText = (text, font, size, x, yPos, tw = 0) => {
     const twOperator = tw > 0 ? `${tw.toFixed(4)} Tw ` : '0 Tw ';
@@ -358,6 +374,9 @@ export function buildResumePdfContent(cv, projects) {
     const isBold = font === 'F2';
     const lines = wrapJustifiedParagraph(text, size, availWidth, isBold);
     for (const ln of lines) {
+      if (y < BOTTOM_MARGIN) {
+        startNewPage();
+      }
       addText(ln.text, font, size, x, y, justifyLines ? ln.wordGapTw : 0);
       y -= lineHeight;
     }
@@ -369,53 +388,54 @@ export function buildResumePdfContent(cv, projects) {
   };
 
   const addBulletJustified = (text, size, bulletX, textX, lineHeight) => {
+    ensureSpace(lineHeight);
     drawBulletDot(bulletX, y);
     addJustifiedBlock(text, 'F1', size, textX, lineHeight, true);
-    y -= 0.8;
+    y -= 2.2;
   };
 
   const addSectionHeader = (title) => {
-    y -= 5;
+    ensureSpace(44);
+    y -= 8;
     addText(title.toUpperCase(), 'F2', 9.4, LEFT_MARGIN, y, 0);
-    y -= 3.5;
+    y -= 4.5;
     commands.push(
       `0.15 G 0.75 w ${LEFT_MARGIN} ${y.toFixed(2)} m ${RIGHT_MARGIN} ${y.toFixed(2)} l S 0 G`
     );
-    y -= 10.5;
+    y -= 14;
   };
 
   // 0. Header
   addCenteredText(cv.fullName, 'F2', 16.5, y);
-  y -= 13;
+  y -= 18;
   addCenteredText(`${cv.location}  |  ${cv.phone}  |  ${cv.email}`, 'F1', 8.6, y);
-  y -= 10.8;
+  y -= 8.6 * LINE_SPACING;
   addCenteredText(
     `linkedin.com/in/roihan-jaya-arianto-2453b0357  |  GitHub: ${cv.website}`,
     'F1',
     8.6,
     y
   );
-  y -= 4;
+  y -= 8;
 
   // 1. Professional Summary
   addSectionHeader('PROFESSIONAL SUMMARY');
-  addJustifiedBlock(cv.aboutBio, 'F1', 8.6, LEFT_MARGIN, 11.2, true);
+  addJustifiedBlock(cv.aboutBio, 'F1', 8.6, LEFT_MARGIN, 8.6 * LINE_SPACING, true);
 
   // 2. Work Experience
   addSectionHeader('WORK EXPERIENCE');
   for (let i = 0; i < cv.experiences.length; i++) {
     const exp = cv.experiences[i];
-    if (y < 90) break;
+    ensureSpace(36);
     addLeftRightRow(exp.organization, 'F2', 9.0, exp.location, 'F1', 8.4, y);
-    y -= 10.6;
+    y -= 9.0 * LINE_SPACING;
     addLeftRightRow(`${exp.role}  —  ${exp.type}`, 'F2', 8.6, exp.period, 'F2', 8.4, y);
-    y -= 10.6;
+    y -= 8.6 * LINE_SPACING;
     for (const hl of exp.highlights) {
-      if (y < 70) break;
-      addBulletJustified(hl, 8.5, LEFT_MARGIN + 4, LEFT_MARGIN + 13, 10.6);
+      addBulletJustified(hl, 8.5, LEFT_MARGIN + 4, LEFT_MARGIN + 13, 8.5 * LINE_SPACING);
     }
     if (i < cv.experiences.length - 1) {
-      y -= 3.5;
+      y -= 5;
     }
   }
 
@@ -424,93 +444,101 @@ export function buildResumePdfContent(cv, projects) {
   const featuredProjects = (projects || []).slice(0, 3);
   for (let i = 0; i < featuredProjects.length; i++) {
     const proj = featuredProjects[i];
-    if (y < 85) break;
+    ensureSpace(36);
     addLeftRightRow(proj.title, 'F2', 8.9, `${proj.category}  |  ${proj.year}`, 'F2', 8.4, y);
-    y -= 10.4;
+    y -= 8.9 * LINE_SPACING;
 
     const stackPrefix = 'Teknologi: ';
     const stackPrefixW = measureTextPoints(stackPrefix, 8.3, true);
     addText(stackPrefix, 'F2', 8.3, LEFT_MARGIN + 13, y, 0);
     addText(proj.techStack.join(', '), 'F1', 8.3, LEFT_MARGIN + 13 + stackPrefixW, y, 0);
-    y -= 10.4;
+    y -= 8.3 * LINE_SPACING;
 
-    addBulletJustified(proj.summary, 8.5, LEFT_MARGIN + 4, LEFT_MARGIN + 13, 10.6);
+    addBulletJustified(proj.summary, 8.5, LEFT_MARGIN + 4, LEFT_MARGIN + 13, 8.5 * LINE_SPACING);
     if (i < featuredProjects.length - 1) {
-      y -= 3;
+      y -= 5;
     }
   }
 
   // 4. Education
   addSectionHeader('EDUCATION');
   for (const edu of cv.education) {
+    ensureSpace(36);
     addLeftRightRow(edu.institution, 'F2', 9.0, edu.location, 'F1', 8.4, y);
-    y -= 10.6;
+    y -= 9.0 * LINE_SPACING;
     addLeftRightRow(`${edu.degree}  |  ${edu.gpaOrHonor}`, 'F2', 8.6, edu.period, 'F2', 8.4, y);
-    y -= 10.6;
-    addBulletJustified(edu.focus, 8.5, LEFT_MARGIN + 4, LEFT_MARGIN + 13, 10.6);
+    y -= 8.6 * LINE_SPACING;
+    addBulletJustified(edu.focus, 8.5, LEFT_MARGIN + 4, LEFT_MARGIN + 13, 8.5 * LINE_SPACING);
   }
 
   // 5. Technical Skills
-  if (y > 65) {
-    addSectionHeader('TECHNICAL SKILLS');
-    const VALUE_COL_X = LEFT_MARGIN + 162;
-    for (const skillGroup of cv.skills.slice(0, 4)) {
-      if (y < 45) break;
-      drawBulletDot(LEFT_MARGIN + 4, y);
-      addText(`${skillGroup.group}:`, 'F2', 8.4, LEFT_MARGIN + 13, y, 0);
-      addJustifiedBlock(`${skillGroup.items.join(', ')}.`, 'F1', 8.4, VALUE_COL_X, 10.5, true);
-      y -= 0.8;
-    }
+  addSectionHeader('TECHNICAL SKILLS');
+  const VALUE_COL_X = LEFT_MARGIN + 162;
+  for (const skillGroup of cv.skills.slice(0, 4)) {
+    ensureSpace(8.4 * LINE_SPACING);
+    drawBulletDot(LEFT_MARGIN + 4, y);
+    addText(`${skillGroup.group}:`, 'F2', 8.4, LEFT_MARGIN + 13, y, 0);
+    addJustifiedBlock(`${skillGroup.items.join(', ')}.`, 'F1', 8.4, VALUE_COL_X, 8.4 * LINE_SPACING, true);
+    y -= 2.5;
   }
 
   // 6. Certifications & Training
-  if (y > 40) {
-    addSectionHeader('CERTIFICATIONS & TRAINING');
-    for (const cert of cv.certifications) {
-      if (y < 20) break;
-      drawBulletDot(LEFT_MARGIN + 4, y);
-      const tag =
-        cert.category === 'Pelatihan & Kursus' ? 'Pelatihan Intensif' : 'Sertifikasi Profesi';
-      const rightLabel = `${tag} (${cert.year})`;
-      const rightW = measureTextPoints(rightLabel, 8.3, true);
-      const maxLeftW = RIGHT_MARGIN - LEFT_MARGIN - 13 - rightW - 16;
+  addSectionHeader('CERTIFICATIONS & TRAINING');
+  for (const cert of cv.certifications) {
+    ensureSpace(8.4 * LINE_SPACING);
+    drawBulletDot(LEFT_MARGIN + 4, y);
+    const tag =
+      cert.category === 'Pelatihan & Kursus' ? 'Pelatihan Intensif' : 'Sertifikasi Profesi';
+    const rightLabel = `${tag} (${cert.year})`;
+    const rightW = measureTextPoints(rightLabel, 8.3, true);
+    const maxLeftW = RIGHT_MARGIN - LEFT_MARGIN - 13 - rightW - 16;
 
-      let displayTitle = cert.title.trim();
-      let displayIssuer = cert.issuer.replace(/·/g, '/').replace(/\s+/g, ' ').trim();
+    let displayTitle = cert.title.trim();
+    let displayIssuer = cert.issuer.replace(/·/g, '/').replace(/\s+/g, ' ').trim();
 
-      const fitsLeft = (t, iss) =>
-        measureTextPoints(`${t} `, 8.4, true) + measureTextPoints(`- ${iss}`, 8.4, false) <=
-        maxLeftW;
+    const fitsLeft = (t, iss) =>
+      measureTextPoints(`${t} `, 8.4, true) + measureTextPoints(`- ${iss}`, 8.4, false) <=
+      maxLeftW;
 
-      if (!fitsLeft(displayTitle, displayIssuer)) {
-        displayIssuer = displayIssuer
-          .replace(/LSP Politeknik Negeri Jember\s*\(LSP POLIJE\)/i, 'LSP POLIJE')
-          .replace(/\s*\([^)]*\)/g, '')
-          .trim();
-      }
-      if (!fitsLeft(displayTitle, displayIssuer)) {
-        displayTitle = displayTitle.replace(/\s*\([^)]*\)/g, '').trim();
-      }
-
-      const titleText = `${displayTitle} `;
-      const titleW = measureTextPoints(titleText, 8.4, true);
-      addText(titleText, 'F2', 8.4, LEFT_MARGIN + 13, y, 0);
-      addText(`- ${displayIssuer}`, 'F1', 8.4, LEFT_MARGIN + 13 + titleW, y, 0);
-      addText(rightLabel, 'F2', 8.3, RIGHT_MARGIN - rightW, y, 0);
-      y -= 11.0;
+    if (!fitsLeft(displayTitle, displayIssuer)) {
+      displayIssuer = displayIssuer
+        .replace(/LSP Politeknik Negeri Jember\s*\(LSP POLIJE\)/i, 'LSP POLIJE')
+        .replace(/\s*\([^)]*\)/g, '')
+        .trim();
     }
+    if (!fitsLeft(displayTitle, displayIssuer)) {
+      displayTitle = displayTitle.replace(/\s*\([^)]*\)/g, '').trim();
+    }
+
+    const titleText = `${displayTitle} `;
+    const titleW = measureTextPoints(titleText, 8.4, true);
+    addText(titleText, 'F2', 8.4, LEFT_MARGIN + 13, y, 0);
+    addText(`- ${displayIssuer}`, 'F1', 8.4, LEFT_MARGIN + 13 + titleW, y, 0);
+    addText(rightLabel, 'F2', 8.3, RIGHT_MARGIN - rightW, y, 0);
+    y -= 8.4 * LINE_SPACING + 1.5;
   }
 
-  const streamContent = commands.join('\n');
+  const pageObjectIds = pages.map((_, idx) => 5 + idx * 2);
+  const kidsRef = pageObjectIds.map((id) => `${id} 0 R`).join(' ');
 
   const objects = [
     '1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n',
-    '2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n',
-    '3 0 obj\n<< /Type /Page /Parent 2 0 R /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /MediaBox [0 0 595 842] /Contents 6 0 R >>\nendobj\n',
-    '4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n',
-    '5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>\nendobj\n',
-    `6 0 obj\n<< /Length ${streamContent.length} >>\nstream\n${streamContent}\nendstream\nendobj\n`,
+    `2 0 obj\n<< /Type /Pages /Kids [${kidsRef}] /Count ${pages.length} >>\nendobj\n`,
+    '3 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n',
+    '4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>\nendobj\n',
   ];
+
+  pages.forEach((pageCommands, idx) => {
+    const pageObjId = 5 + idx * 2;
+    const contentObjId = pageObjId + 1;
+    const streamContent = pageCommands.join('\n');
+    objects.push(
+      `${pageObjId} 0 obj\n<< /Type /Page /Parent 2 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /MediaBox [0 0 595 842] /Contents ${contentObjId} 0 R >>\nendobj\n`
+    );
+    objects.push(
+      `${contentObjId} 0 obj\n<< /Length ${streamContent.length} >>\nstream\n${streamContent}\nendstream\nendobj\n`
+    );
+  });
 
   let pdf = '%PDF-1.4\n';
   const offsets = [0];
