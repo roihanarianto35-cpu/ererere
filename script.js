@@ -332,7 +332,6 @@ function renderHero() {
       <div class="hero-left">
         <div>
           <h1 class="hero-title">${escapeHtml(cv.fullName)}</h1>
-          <p class="hero-subtitle">${escapeHtml(cv.headline)}</p>
           <p class="hero-bio text-justify">${escapeHtml(cv.aboutBio)}</p>
         </div>
 

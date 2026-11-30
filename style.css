@@ -493,7 +493,8 @@ img {
   letter-spacing: -0.025em;
   color: var(--ink-primary);
   line-height: 1.08;
-  margin-bottom: 16px;
+  margin-top: 20px;
+  margin-bottom: 20px;
 }
 
 .hero-subtitle {
