@@ -16,7 +16,7 @@ export const INITIAL_CV_DATA = {
   availabilityText:
     'Tersedia untuk Full-Stack / Mobile Developer & UI/UX Engineer (On-site / Remote)',
   aboutBio:
-    'Lulusan D3 Manajemen Informatika Politeknik Negeri Jember (IPK 3.45/4.00) yang berfokus pada pengembangan Web, layanan Backend, integrasi API, dan database (MySQL/SQLite). Berpengalaman dalam pengembangan, maintenance aplikasi web, serta penyusunan manual book di PT Pasopati Putra Nusantara. Terampil merancang sistem secara end-to-end dari tahap PRD hingga integrasi Machine Learning/AI, dengan pendekatan kerja yang analitis, kolaboratif, dan berorientasi pada solusi bisnis.',
+    'Lulusan D3 Manajemen Informatika Politeknik Negeri Jember (IPK 3.45/4.00) yang berfokus pada pengembangan Web, layanan Backend, integrasi API, dan database (MySQL/SQLite). Berpengalaman dalam pengembangan, maintenance aplikasi web, serta penyusunan manual book di PT Pasopati Putra Nusantara. Terampil merancang sistem secara end-to-end dari tahap PRD hingga integrasi Machine Learning/AI, serta terbiasa bekerja langsung dengan klien dan tim untuk menerjemahkan kebutuhan fitur menjadi sistem yang stabil dan mudah digunakan.',
   philosophyQuote:
     'Perangkat lunak yang baik lahir dari perpaduan kode yang bersih, pengujian akar masalah yang teliti, serta komunikasi tim yang jernih.',
   keyMetrics: [
@@ -129,7 +129,7 @@ export const INITIAL_CV_DATA = {
         'Problem Solving & Critical Thinking',
         'Kolaborasi Klien & Tim',
         'Bahasa Indonesia (Native)',
-        'Bahasa Inggris (Beginner)',
+        'Bahasa Inggris (Technical Reading)',
       ],
     },
   ],
@@ -479,7 +479,7 @@ export const INITIAL_BLOG_POSTS = [
       'Dalam pengelolaan toko bahan kue seperti Toko Bahan Kue Sulastri, tantangan terbesar pemilik usaha adalah menentukan jumlah pembelian barang untuk periode berikutnya. Bahan kue memiliki masa simpan terbatas, sementara permintaan pelanggan sering melonjak tajam menjelang musim hari raya atau akhir pekan.',
       'Pada penelitian Tugas Akhir saya di Politeknik Negeri Jember (BKprojectTA), saya merancang sistem inventaris mobile berbasis Flutter yang terhubung ke server Flask dan database MySQL. Selain mencatat pengurangan stok otomatis, sistem ini menjalankan modul peramalan permintaan (demand forecasting).',
       'Kami membandingkan dua algoritma utama: Linear Regression yang unggul dalam menangkap tren linier sederhana, serta Random Forest yang mampu menangani pola fluktuasi non-linier dari banyak variabel historis. Evaluasi dilakukan secara objektif menggunakan metrik R² (koefisien determinasi), MAE (Mean Absolute Error), dan RMSE (Root Mean Square Error).',
-      'Pelajaran paling berharga dari proyek ini adalah bahwa model statistik terbaik sekalipun baru memberikan manfaat nyata apabila disajikan dalam antarmuka mobile yang mudah dipahami oleh pemilik toko sehari-hari—seperti indikator stok kritis yang jelas dan rekomendasi jumlah belanja yang langsung dapat dieksekusi.',
+      'Dari pengerjaan sistem ini saya melihat langsung bahwa akurasi model di notebook saja tidak cukup. Pemilik toko butuh tampilan yang langsung memberi tahu bahan apa yang hampir habis dan berapa yang harus dibeli hari itu juga tanpa harus membaca grafik yang rumit.',
     ],
   },
   {
@@ -497,7 +497,7 @@ export const INITIAL_BLOG_POSTS = [
       'Selama menjalani program magang (PKL) melalui TEFA JTI Innovation Politeknik Negeri Jember bersama PT Pasopati Putra Nusantara, saya berkesempatan menangani berbagai proyek nyata mulai dari pengembangan sistem informasi hingga pemberdayaan masyarakat.',
       'Pada proyek Web JTIMerch, saya terlibat langsung dalam perancangan basis data, pengembangan antarmuka UI/UX, serta berkolaborasi dalam rapat koordinasi bersama klien selama 2 minggu untuk merumuskan kebutuhan sistem. Saya juga bertanggung jawab dalam pengujian fungsionalitas (functional testing) dan identifikasi/pelaporan bug.',
       'Selain itu, saya berpartisipasi dalam fase pengembangan platform web Career Development Center (CDC) sesuai spesifikasi klien JTI Innovation, serta mengembangkan dan menguji fitur NCHmerdeka untuk layanan SMP Islam di Kabupaten Jember.',
-      'Di luar pengembangan perangkat lunak di balik layar, saya juga bertindak sebagai panitia pelaksana, instruktur teknis, dan tim dokumentasi dalam program pelatihan guru SD Dukuhmencek 03 di Sukorambi, Jember, guna mendukung peningkatan kompetensi digital tenaga pendidik.',
+      'Selain ngoding dan testing di kantor, saya juga ikut turun langsung sebagai panitia pelaksana, instruktur teknis, dan tim dokumentasi pada pelatihan guru SD Dukuhmencek 03 di Sukorambi, Jember. Mengajar guru-guru dengan tingkat literasi digital yang beragam melatih saya menjelaskan hal teknis dengan bahasa yang jauh lebih sederhana.',
     ],
   },
   {
@@ -515,7 +515,7 @@ export const INITIAL_BLOG_POSTS = [
       'Salah satu tantangan menarik saat merancang antarmuka untuk aplikasi web berbasis mobile adalah menjaga konsistensi fungsi di antara dua ukuran layar yang sangat berbeda: layar desktop standar (1440 × 900 piksel) dan layar ponsel kompak (360 × 800 piksel).',
       'Saat mengerjakan wireframe dan prototipe interaktif di Figma, saya selalu memulai dari penyusunan alur pengguna (user flow) terlebih dahulu. Sebelum memikirkan warna, kita harus memastikan berapa langkah ketukan yang dibutuhkan pengguna untuk menyelesaikan satu tugas utama.',
       'Pada layar 360 × 800 piksel, ruang vertikal dan keterjangkauan ibu jari menjadi prioritas utama. Sebaliknya, pada layar 1440 × 900 piksel, kita dapat memanfaatkan tata letak multi-kolom agar pengguna dapat membandingkan daftar data dan detail informasi secara berdampingan tanpa berpindah halaman.',
-      'Dengan mendokumentasikan kedua ukuran layar ini sejak tahap prototipe di Figma, proses implementasi kode front-end menjadi jauh lebih cepat dan minim revisi tata letak.',
+      'Setelah kedua ukuran layar ini dirapikan sejak tahap prototipe di Figma, proses implementasi ke kode front-end jadi jauh lebih cepat dan minim revisi tata letak saat diuji di perangkat asli.',
     ],
   },
   {
@@ -532,7 +532,7 @@ export const INITIAL_BLOG_POSTS = [
     content: [
       'Keamanan aplikasi sering kali dianggap sebagai tahap akhir yang baru dipikirkan menjelang aplikasi diluncurkan. Padahal, sebagian besar celah keamanan justru berawal dari keputusan-keputusan kecil saat kita menulis baris kode pertama.',
       'Melalui pelatihan Secure Programming for Full-Stack Engineers, saya semakin memahami pentingnya memvalidasi seluruh input di sisi klien maupun server, menggunakan prepared statements pada kueri MySQL/PostgreSQL, serta memastikan pesan galat (error message) tidak membocorkan struktur internal basis data.',
-      'Bagi seorang fresh graduate yang ingin berkontribusi di lingkungan industri nyata, memadukan kemampuan membangun fitur (full-stack development), ketelitian pengujian (software testing), dan kesadaran keamanan (secure coding) adalah fondasi yang tidak tergantikan.',
+      'Kebiasaan kecil seperti memvalidasi input di server, memakai prepared statement, dan membatasi pesan error yang tampil ke pengguna ternyata jauh lebih mudah diterapkan sejak awal daripada harus menambal ulang setelah aplikasi terlanjur jalan.',
     ],
   },
 ];
