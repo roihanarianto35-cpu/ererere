@@ -128,7 +128,7 @@ test('buildResumePdfContent generates valid PDF 1.4 structure with exact AFM jus
   assert.ok(pdf.includes('Roihan Jaya Arianto'));
   assert.ok(pdf.includes('roihanarianto35@gmail.com'));
   assert.ok(pdf.includes('Politeknik Negeri Jember'));
-  assert.ok(pdf.includes('adaptif dan solutif'));
+  assert.ok(pdf.includes('Lulusan D3 Manajemen Informatika'));
   assert.ok(pdf.includes('Pengembangan & Pengujian Web JTIMerch:'));
   assert.ok(pdf.includes('Pengembangan Web CDC:'));
   assert.ok(pdf.includes('Instruktur & Dokumentasi Pelatihan:'));

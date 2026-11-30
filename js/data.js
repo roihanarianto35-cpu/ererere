@@ -16,7 +16,7 @@ export const INITIAL_CV_DATA = {
   availabilityText:
     'Tersedia untuk Full-Stack / Mobile Developer & UI/UX Engineer (On-site / Remote)',
   aboutBio:
-    'Fresh Graduate Manajemen Informatika Politeknik Negeri Jember (IPK 3.45/4.00) yang adaptif dan solutif di bidang Full-Stack Development, Mobile App (Flutter), dan UI/UX Design. Memiliki rekam jejak magang yang solid dalam pengembangan perangkat lunak, perancangan basis data, integrasi backend (Flask & ML), serta Quality Assurance. Pernah terlibat dalam koordinasi langsung dengan klien untuk merumuskan kebutuhan teknis dan antusias untuk terus belajar dalam mengembangkan solusi digital yang aman serta berkinerja tinggi.',
+    'Lulusan D3 Manajemen Informatika, Jurusan Teknologi Informasi, Politeknik Negeri Jember (IPK 3.45/4.00) dengan fokus keahlian pada Pengembangan Web (Web Development), Layanan Backend, integrasi API, dan manajemen basis data (MySQL dan SQLite). Berpengalaman dalam pengembangan, pemeliharaan (maintenance), dan pembaruan aplikasi web (seperti JTIMerch), serta penyusunan buku panduan (manual book) dan dokumentasi teknis aplikasi selama masa magang di PT Pasopati Putra Nusantara. Terbiasa merancang sistem secara menyeluruh mulai dari penyusunan PRD, pengembangan Backend/Frontend, hingga integrasi Machine Learning dan pemanfaatan perangkat AI untuk mempercepat pengembangan perangkat lunak. Teliti, analitis, kolaboratif dalam tim, dan memiliki kemampuan pemecahan masalah (problem-solving) yang kuat untuk menghadirkan solusi sistem yang andal sesuai kebutuhan bisnis perusahaan.',
   philosophyQuote:
     'Perangkat lunak yang baik lahir dari perpaduan kode yang bersih, pengujian akar masalah yang teliti, serta komunikasi tim yang jernih.',
   keyMetrics: [
